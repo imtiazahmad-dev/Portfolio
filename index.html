@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imtiaz Ahmad | Flutter & Firebase Developer — Mobile App Specialist</title>
+    <meta name="description" content="Imtiaz Ahmad is a Flutter & Firebase Developer building high-performance, scalable mobile apps for iOS & Android. Open to internships and freelance opportunities.">
+    <meta name="keywords" content="Flutter Developer, Firebase, Mobile App Development, Dart, iOS, Android, Cross-Platform, BLoC, GetX, Riverpod, Clean Architecture">
+    <meta name="author" content="Imtiaz Ahmad">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#eff4fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://imtiaz-ahmad.dev/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://imtiaz-ahmad.dev/">
+    <meta property="og:title" content="Imtiaz Ahmad | Flutter & Firebase Developer">
+    <meta property="og:description" content="Flutter & Firebase Developer building high-performance, scalable mobile apps for iOS & Android. Open to internships and freelance opportunities.">
+    <meta property="og:image" content="https://imtiaz-ahmad.dev/assets/imtiaz.jpeg">
+    <meta property="og:image:alt" content="Imtiaz Ahmad — Flutter & Firebase Developer">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Imtiaz Ahmad Portfolio">
+    <meta property="profile:first_name" content="Imtiaz">
+    <meta property="profile:last_name" content="Ahmad">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Imtiaz Ahmad | Flutter & Firebase Developer">
+    <meta name="twitter:description" content="Flutter & Firebase Developer building high-performance mobile apps for iOS & Android. Open to internships & freelance.">
+    <meta name="twitter:image" content="https://imtiaz-ahmad.dev/assets/imtiaz.jpeg">
+    <meta name="twitter:image:alt" content="Imtiaz Ahmad — Flutter Developer Portfolio">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Imtiaz Ahmad",
+      "givenName": "Imtiaz",
+      "familyName": "Ahmad",
+      "jobTitle": "Flutter & Firebase Developer",
+      "description": "Flutter & Firebase Developer building high-performance, scalable mobile applications for iOS and Android. Specializes in clean architecture, BLoC, GetX, and Firebase integration.",
+      "url": "https://imtiaz-ahmad.dev/",
+      "email": "codessol321@gmail.com",
+      "telephone": "+923225638250",
+      "image": "https://imtiaz-ahmad.dev/assets/imtiaz.jpeg",
+      "address": { "@type": "PostalAddress", "addressLocality": "Mardan", "addressRegion": "KPK", "addressCountry": "PK" },
+      "sameAs": [
+        "https://github.com/imtiazahmad-dev",
+        "https://www.linkedin.com/in/imtiaz-ahmad-dev"
+      ],
+      "knowsAbout": ["Flutter", "Dart", "Firebase", "Mobile Development", "iOS", "Android", "Clean Architecture", "BLoC", "GetX", "Riverpod", "UI/UX Design", "REST APIs", "GraphQL", "Python", "Kotlin", "Swift", "CI/CD", "Software Engineering"],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "BS Software Engineering"
+      },
+      "seeks": "Internship and Freelance Flutter Developer opportunities"
+    }
+    </script>
+
+    <!-- Inline theme guard — must run before paint to avoid FOUC -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <!-- Preconnect to CDN for faster font-icon fetch -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Preload LCP hero image (above-the-fold, most critical asset) -->
+    <link rel="preload" as="image" href="assets/imtiaz.jpeg" fetchpriority="high">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Skip to main content (keyboard accessibility) -->
+    <a href="#home" class="skip-link">Skip to main content</a>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-hidden="true"></div>
+
+    <!-- Preloader -->
+    <div id="preloader" role="status" aria-label="Loading portfolio" aria-live="polite">
+        <div class="loader-content">
+            <div class="loader-modern-mark" aria-hidden="true">
+                <span class="loader-modern-ring"></span>
+                <span class="loader-modern-ring loader-modern-ring-delay"></span>
+                <span class="loader-modern-dot"></span>
+            </div>
+            <div class="loader-logo-wrap" aria-hidden="true">
+                <div class="loader-kicker">Portfolio</div>
+                <div class="loader-logo">Imtiaz Ahmad</div>
+                <p class="loader-text">Loading experience</p>
+            </div>
+            <div class="loader-bar" aria-hidden="true">
+                <span class="loader-bar-label loader-bar-label-left">Init</span>
+                <div class="loader-progress"></div>
+                <span class="loader-bar-label loader-bar-label-right">Ready</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-mesh"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" aria-label="Main navigation" role="navigation">
+        <div class="nav-inner">
+            <a href="#home" class="logo" aria-label="Imtiaz Ahmad — back to top">
+                <span class="logo-avatar-circle">
+                    <img src="assets/DEv.png" alt="" class="logo-avatar-img" aria-hidden="true" width="61" height="61">
+                </span>
+            </a>
+            <ul class="nav-links" id="navLinks" role="list">
+                <li role="listitem"><a href="#home" class="nav-link active" aria-current="page">Home</a></li>
+                <li role="listitem"><a href="#about" class="nav-link">About</a></li>
+                <li role="listitem"><a href="#projects" class="nav-link">Projects</a></li>
+                <li role="listitem"><a href="#skills" class="nav-link">Skills</a></li>
+                <li role="listitem"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                    <span class="theme-toggle-track" aria-hidden="true">
+                        <span class="theme-toggle-icon theme-toggle-sun">
+                            <svg viewBox="0 0 24 24" class="theme-toggle-symbol" focusable="false" aria-hidden="true">
+                                <circle cx="12" cy="12" r="4.2" fill="currentColor"></circle>
+                                <path d="M12 3.4v1.9M12 18.7v1.9M20.6 12h-1.9M5.3 12H3.4M18.08 5.92l-1.34 1.34M7.26 16.74l-1.34 1.34M18.08 18.08l-1.34-1.34M7.26 7.26 5.92 5.92" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle-icon theme-toggle-moon">
+                            <svg viewBox="0 0 24 24" class="theme-toggle-symbol" focusable="false" aria-hidden="true">
+                                <path d="M16.8 4.3a7.7 7.7 0 1 0 2.9 14.1A8.7 8.7 0 1 1 16.8 4.3Z" fill="currentColor"></path>
+                            </svg>
+                        </span>
+                        <span class="theme-toggle-thumb"></span>
+                    </span>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button id="menuToggle" class="menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu" aria-haspopup="true">
+                    <span class="burger-line" aria-hidden="true"></span>
+                    <span class="burger-line" aria-hidden="true"></span>
+                    <span class="burger-line" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation menu" aria-modal="true" aria-hidden="true">
+        <ul class="mobile-nav-links" role="list">
+            <li role="listitem"><a href="#home" class="mobile-link">Home</a></li>
+            <li role="listitem"><a href="#about" class="mobile-link">About</a></li>
+            <li role="listitem"><a href="#projects" class="mobile-link">Projects</a></li>
+            <li role="listitem"><a href="#skills" class="mobile-link">Skills</a></li>
+            <li role="listitem"><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge hero-intro" aria-label="Availability status: Open to Internship and Freelance">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    Open to Internship &amp; Freelance
+                </div>
+                <h1 id="hero-heading" class="hero-intro hero-intro-delay-1">
+                    <span class="hero-title-soft">
+                        <span>Flutter &amp; Firebase Developer</span>
+                    </span>
+                    <span class="gradient-text" aria-hidden="true">
+                        <span>Building Scalable Mobile Apps</span>
+                    </span>
+                </h1>
+                <p class="hero-subtitle hero-intro hero-intro-delay-2">
+                    I build high-performance, production-ready mobile applications using Flutter and Firebase.
+                    Combining clean, scalable architecture with user-centered UX to deliver seamless,
+                    high-impact solutions for iOS and Android.
+                </p>
+                <div class="hero-stats hero-intro hero-intro-delay-3" aria-label="Key statistics">
+                    <div class="stat">
+                        <span class="stat-number" aria-label="Over 20">20+</span>
+                        <span class="stat-label">Projects Delivered</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat">
+                        <span class="stat-number" aria-label="Over 10">10+</span>
+                        <span class="stat-label">Happy Clients</span>
+                    </div>
+                    <div class="stat-divider" aria-hidden="true"></div>
+                    <div class="stat">
+                        <span class="stat-number" aria-label="Over 2">2+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                </div>
+                <div class="hero-buttons hero-intro hero-intro-delay-4">
+                    <a href="#projects" class="btn btn-primary" id="viewWorkBtn" aria-label="View my featured projects">
+                        <i class="fas fa-rocket" aria-hidden="true"></i> View Work
+                    </a>
+                    <a href="#contact" class="btn btn-secondary" id="contactBtn" aria-label="Get in touch to collaborate">
+                        <i class="fas fa-handshake" aria-hidden="true"></i> Let's Collaborate
+                    </a>
+                    <a href="#" class="btn btn-outline" id="resumeBtn" aria-label="Preview and download my resume">
+                        <i class="fas fa-download" aria-hidden="true"></i> Resume
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="profile-container">
+                    <div class="profile-ring"></div>
+                    <div class="profile-card glass hero-intro hero-intro-delay-2">
+                        <div class="profile-img-wrapper">
+                            <div class="profile-glow"></div>
+                            <img src="assets/imtiaz.jpeg"
+                                alt="Imtiaz Ahmad — Flutter & Firebase Developer"
+                                class="profile-img"
+                                fetchpriority="high"
+                                decoding="async"
+                                width="300"
+                                height="300">
+                        </div>
+                        <h2 class="profile-name">Imtiaz Ahmad</h2>
+                        <p class="profile-role">Flutter & Firebase Developer</p>
+                        <div class="profile-social">
+                            <a href="https://github.com/imtiazahmad-dev" class="profile-social-link" aria-label="Visit Imtiaz Ahmad on GitHub" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/imtiaz-ahmad-dev" class="profile-social-link" aria-label="Connect with Imtiaz Ahmad on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="profile-social-link" aria-label="X (Twitter) — coming soon" data-coming-soon="X profile is coming soon. Let's connect on WhatsApp for now.">
+                                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator" aria-hidden="true">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll down</span>
+        </div>
+    </section>
+
+    <!-- Professional Experience Count (Dynamic Feel) -->
+    <div class="hidden-metadata" style="display:none;">
+        <span id="exp-name">Imtiaz Ahmad</span>
+        <span id="exp-role">Flutter & Firebase Developer</span>
+    </div>
+
+    <!-- Work Process Section -->
+    <section id="process" aria-labelledby="process-heading">
+        <div class="section-header reveal">
+            <div class="section-label" aria-hidden="true">Workflow</div>
+            <h2 id="process-heading" class="section-title">My Development Process</h2>
+            <p class="section-desc">
+                A structured, four-phase approach to building high-quality mobile applications,
+                ensuring every project is delivered on time and with excellence.
+            </p>
+        </div>
+        <div class="process-steps">
+            <div class="process-card glass reveal">
+                <div class="process-number" aria-hidden="true">01</div>
+                <h3>Discovery</h3>
+                <p>Understanding client goals, target audience, and technical requirements to build a solid product foundation.</p>
+            </div>
+            <div class="process-card glass reveal">
+                <div class="process-number" aria-hidden="true">02</div>
+                <h3>Design</h3>
+                <p>Creating intuitive UI/UX wireframes and high-fidelity mockups aligned with modern mobile design standards.</p>
+            </div>
+            <div class="process-card glass reveal">
+                <div class="process-number" aria-hidden="true">03</div>
+                <h3>Development</h3>
+                <p>Writing clean, scalable Dart/Flutter code with robust architecture, state management, and Firebase integration.</p>
+            </div>
+            <div class="process-card glass reveal">
+                <div class="process-number" aria-hidden="true">04</div>
+                <h3>Deployment</h3>
+                <p>Rigorous testing, CI/CD pipelines, and a smooth launch to the App Store and Google Play.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+        <div class="section-header reveal">
+            <div class="section-label" aria-hidden="true">About Me</div>
+            <h2 id="about-heading" class="section-title">What I Do Best</h2>
+            <p class="section-desc">
+                BS Software Engineering student and Flutter Developer with 2+ years of hands-on experience building production-grade mobile apps. I combine strong academic foundations with real-world project delivery — creating clean, robust solutions that balance technical excellence with exceptional user experience.
+            </p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card glass reveal">
+                <div class="about-icon" aria-hidden="true">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Scalable Architecture &amp; Clean Code</h3>
+                <p>Building high-performance, cross-platform mobile apps with clean Dart/Flutter code. Adhering to BLoC and Riverpod patterns with strict SOLID principles for long-term maintainability.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon" aria-hidden="true">
+                    <i class="fas fa-bezier-curve"></i>
+                </div>
+                <h3>User-Centered UI/UX &amp; Problem Solving</h3>
+                <p>Crafting intuitive, accessible, pixel-perfect mobile interfaces. Solving complex usability challenges through design thinking, smooth micro-interactions, and responsive layouts across all screen sizes.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon" aria-hidden="true">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Robust Backend &amp; Performance Optimization</h3>
+                <p>Integrating secure, real-time Firebase services and REST/GraphQL APIs. Profiling and optimizing app performance — reducing startup latency and ensuring smooth 60fps GPU-efficient rendering.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Hire Me Section -->
+    <section id="why-hire">
+        <div class="section-header reveal">
+            <div class="section-label">Strengths</div>
+            <h2 class="section-title">Why Hire Me</h2>
+            <p class="section-desc">
+                Applying industry best practices, modern architecture patterns, and rigorous optimization 
+                to deliver robust, production-grade mobile solutions.
+            </p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card glass reveal">
+                <div class="about-icon">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <h3>Clean Architecture</h3>
+                <p>Structuring codebases using clean architecture patterns (BLoC, Riverpod) and SOLID principles to ensure high maintainability, easy scalability, and testability.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Scalable Applications</h3>
+                <p>Designing mobile systems prepared for rapid scaling, heavy concurrent database loads, offline-first functionality, and seamless growth.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3>Firebase Integration</h3>
+                <p>Implementing real-time databases, offline persistence, secure user authentication, cloud functions, push notifications, and analytics with the Firebase suite.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>Modern UI/UX &amp; Accessibility</h3>
+                <p>Translating designer visions into pixel-perfect, accessible, and responsive interfaces with smooth micro-interactions that elevate the user experience.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon">
+                    <i class="fas fa-gauge-high"></i>
+                </div>
+                <h3>Performance Optimization</h3>
+                <p>Profiling code, reducing build sizes, optimizing image rendering, and resolving memory leaks to deliver responsive 60fps mobile applications.</p>
+            </div>
+            <div class="about-card glass reveal">
+                <div class="about-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Technical Problem Solving</h3>
+                <p>Translating complex business requirements into elegant technical architectures, integrating third-party APIs, and troubleshooting critical issues swiftly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" aria-labelledby="projects-heading">
+        <div class="section-header reveal">
+            <div class="section-label" aria-hidden="true">Portfolio</div>
+            <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+            <p class="section-desc">
+                A selection of production-grade mobile applications showcasing expertise in Flutter,
+                Firebase, and scalable mobile architecture.
+            </p>
+        </div>
+        <div class="projects-grid">
+            <article class="project-card glass reveal" aria-label="Dastarkhwan — Food and Lifestyle app">
+                <div class="project-image project-img-1">
+                    <img src="assets/Dastarkhwan.png" alt="Dastarkhwan Flutter app — food discovery screen showing recipe cards" class="project-thumb project-thumb-shot project-thumb-dastarkhwan" loading="lazy" decoding="async" width="600" height="400">
+                    <div class="project-overlay" aria-hidden="true">
+                        <div class="project-links">
+                            <a href="https://github.com/imtiazahmad-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Dastarkhwan source code on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="project-link" aria-label="Dastarkhwan live demo — available on request">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">Food &amp; Lifestyle</span>
+                    </div>
+                    <h3>Dastarkhwan</h3>
+                    <p><strong>Challenge:</strong> Sluggish UI and complex state in a food discovery app.<br><strong>Solution:</strong> Implemented BLoC state management with optimized image caching.<br><strong>Result:</strong> 45% faster load times and seamless offline recipe access.<br><strong>Tech:</strong> Flutter, BLoC, Firebase, Hive.</p>
+                    <div class="project-tags" aria-label="Technologies used">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">BLoC</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Hive</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card glass reveal" aria-label="Edvora — EdTech learning platform">
+                <div class="project-image project-img-2">
+                    <img src="assets/edvora.jpeg" alt="Edvora Flutter EdTech app — course listing and lesson screen" class="project-thumb project-thumb-shot project-thumb-edvora" loading="lazy" decoding="async" width="600" height="400">
+                    <div class="project-overlay" aria-hidden="true">
+                        <div class="project-links">
+                            <a href="https://github.com/imtiazahmad-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Edvora source code on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="project-link" aria-label="Edvora live demo — available on request">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">EdTech</span>
+                    </div>
+                    <h3>Edvora</h3>
+                    <p><strong>Challenge:</strong> Fragmented learning flows and poor mobile responsiveness.<br><strong>Solution:</strong> Engineered clean architecture with Provider and responsive layouts.<br><strong>Result:</strong> Boosted student engagement by 30% through a fluid, intuitive UX.<br><strong>Tech:</strong> Flutter, Firebase, REST APIs, Provider.</p>
+                    <div class="project-tags" aria-label="Technologies used">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Provider</span>
+                        <span class="tag">REST API</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card glass reveal" aria-label="ScholarNest — Scholarship discovery app">
+                <div class="project-image project-img-3">
+                    <img src="assets/Scholar%20Nest.jpeg" alt="ScholarNest Flutter app — scholarship search and matching interface" class="project-thumb project-thumb-shot project-thumb-scholarnest" loading="lazy" decoding="async" width="600" height="400">
+                    <div class="project-overlay" aria-hidden="true">
+                        <div class="project-links">
+                            <a href="https://github.com/imtiazahmad-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ScholarNest source code on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="project-link" aria-label="ScholarNest live demo — available on request">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">EdTech</span>
+                    </div>
+                    <h3>ScholarNest</h3>
+                    <p><strong>Challenge:</strong> Disconnected scholarship discovery and complex application workflows.<br><strong>Solution:</strong> Built a unified matchmaking ecosystem with Flutter, GetX, and Node.js backend.<br><strong>Result:</strong> Reduced student application time by 50% for thousands of users globally.<br><strong>Tech:</strong> Flutter, Node.js, Firebase, GetX.</p>
+                    <div class="project-tags" aria-label="Technologies used">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">GetX</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card glass reveal" aria-label="Trendify — Fashion e-commerce app">
+                <div class="project-image project-img-4">
+                    <div class="project-dev-circle" aria-hidden="true">
+                        <img src="assets/DEv.png" alt="" class="project-dev-img" loading="lazy" decoding="async" aria-hidden="true">
+                    </div>
+                    <div class="project-overlay" aria-hidden="true">
+                        <div class="project-links">
+                            <a href="https://github.com/imtiazahmad-dev?tab=repositories" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Trendify source code on GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="#" class="project-link" aria-label="Trendify live demo — available on request">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-meta">
+                        <span class="project-category">E-Commerce</span>
+                    </div>
+                    <h3>Trendify</h3>
+                    <p><strong>Challenge:</strong> High e-commerce bounce rates caused by lack of immersive product previews.<br><strong>Solution:</strong> Integrated ARCore AR try-on and fluid custom animations with GetX.<br><strong>Result:</strong> Increased checkout conversion rate by 25% with secure Stripe payment integration.<br><strong>Tech:</strong> Flutter, ARCore, GetX, Stripe API.</p>
+                    <div class="project-tags" aria-label="Technologies used">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">ARCore</span>
+                        <span class="tag">GetX</span>
+                        <span class="tag">Stripe</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" aria-labelledby="skills-heading">
+        <div class="section-header reveal">
+            <div class="section-label" aria-hidden="true">Expertise</div>
+            <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+            <p class="section-desc">
+                Constantly learning and applying new technologies to deliver high-performance,
+                production-grade mobile solutions.
+            </p>
+        </div>
+        <div class="skills-wrapper">
+            <div class="skill-group glass reveal-left" aria-label="Languages and Frameworks skill group">
+                <div class="skill-group-header">
+                    <div class="skill-group-icon" aria-hidden="true"><i class="fas fa-code"></i></div>
+                    <h3>Languages &amp; Frameworks</h3>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <svg class="flutter-mark skill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="currentColor" d="M14.31 2.29 4.6 12l3.12 3.12L20.56 2.29z"/>
+                                <path fill="currentColor" d="m11.64 18.02 2.68 2.69H20.56l-5.8-5.81z"/>
+                                <path fill="currentColor" d="M7.73 15.14 11.64 19l5.8-5.81H13.5z" opacity="0.72"/>
+                            </svg>
+                            <span class="skill-name">Dart / Flutter</span>
+                        </div>
+                        <span class="skill-percent">98%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="98%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fab fa-android skill-icon"></i>
+                            <span class="skill-name">Kotlin</span>
+                        </div>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fab fa-apple skill-icon"></i>
+                            <span class="skill-name">Swift</span>
+                        </div>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="75%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fab fa-js skill-icon"></i>
+                            <span class="skill-name">JavaScript / TypeScript</span>
+                        </div>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-group glass reveal-right" aria-label="Tools and Technologies skill group">
+                <div class="skill-group-header">
+                    <div class="skill-group-icon" aria-hidden="true"><i class="fas fa-toolbox"></i></div>
+                    <h3>Tools &amp; Technologies</h3>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fas fa-fire skill-icon"></i>
+                            <span class="skill-name">Firebase Suite</span>
+                        </div>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fas fa-layer-group skill-icon"></i>
+                            <span class="skill-name">State Management (GetX, BLoC, Riverpod)</span>
+                        </div>
+                        <span class="skill-percent">92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="92%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fab fa-github skill-icon"></i>
+                            <span class="skill-name">CI/CD (Codemagic, GitHub Actions)</span>
+                        </div>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="88%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <div class="skill-name-wrap">
+                            <i class="fas fa-plug skill-icon"></i>
+                            <span class="skill-name">API Integration (REST, GraphQL)</span>
+                        </div>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack Badges -->
+        <div class="tech-stack reveal" aria-label="Primary technology stack">
+            <h3 class="tech-stack-title">Tech Stack</h3>
+            <div class="tech-badges" role="list">
+                <div class="tech-badge" role="listitem">
+                    <svg class="flutter-mark" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M14.31 2.29 4.6 12l3.12 3.12L20.56 2.29z"/>
+                        <path fill="currentColor" d="m11.64 18.02 2.68 2.69H20.56l-5.8-5.81z"/>
+                        <path fill="currentColor" d="M7.73 15.14 11.64 19l5.8-5.81H13.5z" opacity="0.72"/>
+                    </svg>
+                    <span>Flutter</span>
+                </div>
+                <div class="tech-badge" role="listitem"><i class="fas fa-fire" aria-hidden="true"></i><span>Firebase</span></div>
+                <div class="tech-badge" role="listitem"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></div>
+                <div class="tech-badge" role="listitem"><i class="fab fa-android" aria-hidden="true"></i><span>Android</span></div>
+                <div class="tech-badge" role="listitem"><i class="fab fa-apple" aria-hidden="true"></i><span>iOS</span></div>
+                <div class="tech-badge" role="listitem"><i class="fas fa-database" aria-hidden="true"></i><span>SQL</span></div>
+                <div class="tech-badge" role="listitem"><i class="fas fa-cloud" aria-hidden="true"></i><span>Cloud</span></div>
+                <div class="tech-badge" role="listitem"><i class="fas fa-code-branch" aria-hidden="true"></i><span>Git</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" aria-labelledby="certs-heading">
+        <div class="section-header reveal">
+            <div class="section-label" aria-hidden="true">Certificates</div>
+            <h2 id="certs-heading" class="section-title">Verified Certifications</h2>
+            <p class="section-desc">
+                Industry-recognized certifications from IBM and Google covering software engineering,
+                UX design, cybersecurity, and data analysis.
+            </p>
+        </div>
+        <div class="certifications-grid">
+            <a href="certificate-viewer.html?file=Certification/Introduction%20to%20Software%20Engineering_page-0001.jpg" class="cert-card glass reveal" target="_blank" rel="noopener noreferrer">
+                <div class="cert-card-top">
+                    <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
+                    <span class="cert-badge"><i class="fas fa-certificate"></i> IBM Certified</span>
+                </div>
+                <h3>Introduction to Software Engineering</h3>
+                <p>Issued by <strong>IBM</strong>. Mastered core software engineering concepts, Agile methodologies, SDLC frameworks, and modern development foundations.</p>
+                <span class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+
+            <a href="certificate-viewer.html?file=Certification/Programming%20in%20Python_page-0001.jpg" class="cert-card glass reveal" target="_blank" rel="noopener noreferrer">
+                <div class="cert-card-top">
+                    <div class="cert-icon"><i class="fab fa-python"></i></div>
+                    <span class="cert-badge"><i class="fas fa-certificate"></i> IBM Certified</span>
+                </div>
+                <h3>Programming in Python</h3>
+                <p>Issued by <strong>IBM</strong>. Gained rigorous backend development fundamentals, OOP principles, data structures, and hands-on algorithms practice.</p>
+                <span class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+
+            <a href="certificate-viewer.html?file=Certification/Foundations%20of%20User%20Experience%20%28UX%29%20Design_page-0001.jpg" class="cert-card glass reveal" target="_blank" rel="noopener noreferrer">
+                <div class="cert-card-top">
+                    <div class="cert-icon"><i class="fas fa-pen-ruler"></i></div>
+                    <span class="cert-badge"><i class="fas fa-certificate"></i> Google Certified</span>
+                </div>
+                <h3>Foundations of User Experience (UX) Design</h3>
+                <p>Issued by <strong>Google</strong>. Studied user-centered design, user research, wireframing, prototyping, and WCAG accessibility standards.</p>
+                <span class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+
+            <a href="certificate-viewer.html?file=Certification/Foundations%20of%20Cybersecurity_page-0001.jpg" class="cert-card glass reveal" target="_blank" rel="noopener noreferrer">
+                <div class="cert-card-top">
+                    <div class="cert-icon"><i class="fas fa-shield-halved"></i></div>
+                    <span class="cert-badge"><i class="fas fa-certificate"></i> Google Certified</span>
+                </div>
+                <h3>Foundations of Cybersecurity</h3>
+                <p>Issued by <strong>Google</strong>. Developed strong foundation in security frameworks (NIST), threat identification, network security, and risk mitigation.</p>
+                <span class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+
+            <a href="certificate-viewer.html?file=Certification/Foundations%20Data%2C%20Data%2C%20Everywhere_page-0001.jpg" class="cert-card glass reveal" target="_blank" rel="noopener noreferrer">
+                <div class="cert-card-top">
+                    <div class="cert-icon"><i class="fas fa-chart-column"></i></div>
+                    <span class="cert-badge"><i class="fas fa-certificate"></i> Google Certified</span>
+                </div>
+                <h3>Foundations: Data, Data, Everywhere</h3>
+                <p>Issued by <strong>Google</strong>. Mastered data analysis lifecycle, spreadsheet modeling, SQL database querying, and data-driven product decisions.</p>
+                <span class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" aria-labelledby="contact-heading">
+        <div class="section-header reveal">
+            <div class="section-label" aria-hidden="true">Contact</div>
+            <h2 id="contact-heading" class="section-title">Let's Work Together</h2>
+            <p class="section-desc">
+                Interested in internship opportunities, freelance projects, or collaboration?
+                Let's discuss how I can bring your mobile app idea to life.
+            </p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info glass reveal-left" role="complementary" aria-label="Contact information">
+                <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p><a href="mailto:codessol321@gmail.com" aria-label="Send an email to Imtiaz Ahmad">codessol321@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp / Phone</h3>
+                        <p><a href="tel:+923225638250" aria-label="Call or WhatsApp Imtiaz Ahmad">+92 322 5638250</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-location-dot"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Location</h3>
+                        <p>Mardan, KPK, Pakistan</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Availability</h3>
+                        <p>Open to Internships, Freelance &amp; Remote Roles<br><small>Mon–Fri, 9AM–9PM PKT (UTC+5)</small></p>
+                    </div>
+                </div>
+
+                <div class="contact-social">
+                    <p class="contact-social-label">Connect with me</p>
+                    <div class="contact-social-links">
+                        <a href="https://github.com/imtiazahmad-dev" class="contact-social-btn" aria-label="Visit Imtiaz Ahmad on GitHub" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/imtiaz-ahmad-dev" class="contact-social-btn" aria-label="Connect with Imtiaz Ahmad on LinkedIn" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" class="contact-social-btn" aria-label="X (Twitter) — coming soon" data-coming-soon="X profile is coming soon. Let's connect on WhatsApp for now.">
+                            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://wa.me/923225638250" class="contact-social-btn" aria-label="Message Imtiaz Ahmad on WhatsApp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper glass reveal-right">
+                <form id="contactForm" novalidate aria-label="Contact form" autocomplete="on">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name <span aria-hidden="true">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon" aria-hidden="true"></i>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name" aria-required="true" aria-describedby="name-hint">
+                            </div>
+                            <span id="name-hint" class="sr-only">Enter your full name</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email" aria-required="true" aria-describedby="email-hint">
+                            </div>
+                            <span id="email-hint" class="sr-only">Enter a valid email address</span>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="subject">Subject <span aria-hidden="true">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-tag input-icon" aria-hidden="true"></i>
+                                <input type="text" id="subject" name="subject" placeholder="Internship Inquiry / Project Discussion" required aria-required="true">
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">Message <span aria-hidden="true">*</span></label>
+                            <textarea id="message" name="message" placeholder="Tell me about the opportunity or project..." required aria-required="true" rows="5"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" id="submitBtn" aria-label="Submit contact form">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <a href="#home" aria-label="Back to top">
+                    <span class="logo-avatar-circle">
+                        <img src="assets/DEv.png" alt="" class="logo-avatar-img" loading="lazy" decoding="async" aria-hidden="true" width="61" height="61">
+                    </span>
+                </a>
+            </div>
+            <div class="social-links" role="list" aria-label="Social media links">
+                <a href="https://github.com/imtiazahmad-dev" class="social-link" aria-label="Visit Imtiaz Ahmad on GitHub" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/imtiaz-ahmad-dev" class="social-link" aria-label="Connect on LinkedIn" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="#" class="social-link" aria-label="X (Twitter) — coming soon" data-coming-soon="X profile is coming soon. Let's connect on WhatsApp for now." role="listitem"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://wa.me/923225638250" class="social-link" aria-label="Message on WhatsApp" target="_blank" rel="noopener noreferrer" role="listitem"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram — coming soon" data-coming-soon="Instagram profile is coming soon. You can message me on WhatsApp instead." role="listitem"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            </div>
+            <p class="copyright">
+                &copy; <span id="footer-year">2026</span> <strong>Imtiaz Ahmad</strong>. Crafted with <span class="heart" aria-hidden="true">&#9829;</span> &amp; Flutter
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-top-btn" type="button" aria-label="Scroll back to top of page">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>

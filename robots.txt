@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://imtiaz-ahmad.dev/sitemap.xml
+
+# Block unnecessary paths
+Disallow: /assets/My-CV.png

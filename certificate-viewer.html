@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Viewer</title>
+    <meta name="theme-color" content="#eff4fb">
+    <style>
+        :root {
+            --bg: #eef4fb;
+            --surface: rgba(255, 255, 255, 0.82);
+            --line: rgba(255, 255, 255, 0.86);
+            --text: #1d1d1f;
+            --text-soft: rgba(60, 60, 67, 0.78);
+            --blue: #007aff;
+            --shadow: 0 24px 60px rgba(125, 145, 175, 0.18);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(90, 200, 250, 0.2), transparent 24%),
+                radial-gradient(circle at top right, rgba(0, 122, 255, 0.12), transparent 20%),
+                linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body { padding: 10px; }
+
+        .viewer-shell {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 8px;
+        }
+
+        .viewer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 12px;
+            border-radius: 22px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+        }
+
+        .viewer-copy { display: grid; gap: 4px; }
+
+        .viewer-kicker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .viewer-title {
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .viewer-note {
+            font-size: 0.92rem;
+            color: var(--text-soft);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #3a3a3c 0%, #1c1c1e 52%, #000000 100%);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: calc(100vh - 78px);
+            margin: 0 auto;
+            border-radius: 28px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top, rgba(255, 255, 255, 0.82), rgba(241, 246, 252, 0.94)),
+                linear-gradient(180deg, #f7faff 0%, #edf3fb 100%);
+            border: 1px solid rgba(255, 255, 255, 0.96);
+            box-shadow: var(--shadow);
+            display: grid;
+            position: relative;
+            padding: 10px;
+        }
+
+        .viewer-media {
+            grid-area: 1 / 1;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #f3f7fc 0%, #eaf1fa 100%);
+            display: grid;
+            place-items: start start;
+            padding: 12px;
+        }
+
+        .viewer-pdf,
+        .viewer-image {
+            border: 0;
+            display: none;
+            background: transparent;
+        }
+
+        .viewer-pdf {
+            width: 100%;
+            height: 100%;
+        }
+
+        .viewer-image {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: none;
+            max-height: none;
+            padding: 0;
+            background: #ffffff;
+            box-shadow:
+                0 18px 36px rgba(111, 132, 160, 0.12),
+                0 0 0 1px rgba(198, 210, 226, 0.7);
+            filter: drop-shadow(0 18px 36px rgba(111, 132, 160, 0.16));
+        }
+
+        .viewer-frame.image-scroll-mode {
+            place-items: stretch;
+        }
+
+        .viewer-frame.image-scroll-mode .viewer-image {
+            min-width: calc(100% - 24px);
+        }
+
+        .viewer-status,
+        .viewer-error {
+            grid-area: 1 / 1;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--text-soft);
+        }
+
+        .viewer-status-box,
+        .viewer-error-box {
+            max-width: 560px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .viewer-status-box h2,
+        .viewer-error-box h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: -0.04em;
+            color: var(--text);
+        }
+
+        .viewer-status-box p,
+        .viewer-error-box p {
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .viewer-spinner {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            border: 4px solid rgba(10, 132, 255, 0.14);
+            border-top-color: var(--blue);
+            animation: spin 0.9s linear infinite;
+        }
+
+        .viewer-warning {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.86);
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 720px) {
+            body { padding: 10px; }
+            .viewer-bar { display: grid; grid-template-columns: 1fr; }
+            .viewer-frame,
+            .viewer-pdf,
+            .viewer-image,
+            .viewer-status,
+            .viewer-error { min-height: 0; }
+
+            .viewer-frame {
+                width: 100%;
+                height: calc(100vh - 122px);
+                padding: 6px;
+            }
+
+            .viewer-media {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="viewer-shell">
+        <div class="viewer-bar">
+            <div class="viewer-copy">
+                <span class="viewer-kicker">Certificate Viewer</span>
+                <div class="viewer-title" id="viewerTitle">Opening certificate...</div>
+                <div class="viewer-note">Displayed inside the browser viewer using a protected blob preview instead of a direct file link.</div>
+            </div>
+            <a class="back-link" href="index.html#certifications">Back to Portfolio</a>
+        </div>
+
+        <div class="viewer-frame" id="viewerFrame">
+            <div class="viewer-status" id="viewerStatus">
+                <div class="viewer-status-box">
+                    <div class="viewer-spinner"></div>
+                    <h2>Loading certificate preview</h2>
+                    <p>Please wait while the certificate is prepared for secure in-browser viewing.</p>
+                </div>
+            </div>
+            <div class="viewer-media" id="viewerMedia">
+                <iframe id="pdfFrame" class="viewer-pdf" title="Certificate PDF"></iframe>
+                <img id="imageFrame" class="viewer-image" alt="Certificate preview">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const file = params.get('file');
+            const title = document.getElementById('viewerTitle');
+            const frame = document.getElementById('viewerFrame');
+            const status = document.getElementById('viewerStatus');
+            const pdfFrame = document.getElementById('pdfFrame');
+            const imageFrame = document.getElementById('imageFrame');
+            let blobUrl = null;
+            const isPdf = /\.pdf$/i.test(file || '');
+            const isImage = /\.(png|jpe?g|webp|gif)$/i.test(file || '');
+
+            if (!file || (!isPdf && !isImage)) {
+                frame.innerHTML = '<div class="viewer-error"><div class="viewer-error-box"><h2>Certificate not found</h2><p>The requested certificate file could not be loaded.</p></div></div>';
+                return;
+            }
+
+            const filename = decodeURIComponent(file.split('/').pop() || 'Certificate')
+                .replace(/\.(pdf|png|jpe?g|webp|gif)$/i, '')
+                .replace(/_page-\d+$/i, '');
+            document.title = filename + ' | Certificate Viewer';
+            title.textContent = filename;
+
+            const resolvedFileUrl = new URL(file, window.location.href);
+            resolvedFileUrl.searchParams.set('v', filename);
+
+            async function loadPreview() {
+                if (isImage) {
+                    status.remove();
+                    frame.classList.add('image-scroll-mode');
+                    imageFrame.removeAttribute('src');
+                    imageFrame.src = resolvedFileUrl.toString();
+                    imageFrame.style.display = 'block';
+                    return;
+                }
+
+                try {
+                    const response = await fetch(resolvedFileUrl.toString(), {
+                        method: 'GET',
+                        cache: 'no-store',
+                        headers: { 'Accept': 'application/pdf' }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch certificate PDF');
+                    }
+
+                    const blob = await response.blob();
+                    if (!blob || blob.size === 0) {
+                        throw new Error('Empty certificate file');
+                    }
+
+                    blobUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+                    pdfFrame.src = blobUrl + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+                    pdfFrame.style.display = 'block';
+                    status.hidden = true;
+                } catch (error) {
+                    frame.innerHTML = '<div class="viewer-error"><div class="viewer-error-box"><h2>Preview could not be rendered</h2><p>The certificate preview is being blocked before the browser can show it. This usually happens because a download manager extension or PDF interception tool is taking over the request.</p><div class="viewer-warning">Disable IDM browser interception for localhost / this site, then refresh this viewer.</div></div></div>';
+                }
+            }
+
+            loadPreview();
+
+            window.addEventListener('beforeunload', function () {
+                if (blobUrl) {
+                    URL.revokeObjectURL(blobUrl);
+                }
+            });
+
+            document.addEventListener('contextmenu', function (event) {
+                event.preventDefault();
+            });
+
+            document.addEventListener('keydown', function (event) {
+                const key = event.key.toLowerCase();
+                if (
+                    key === 'f12' ||
+                    ((event.ctrlKey || event.metaKey) && ['s', 'p', 'u'].includes(key)) ||
+                    ((event.ctrlKey || event.metaKey) && event.shiftKey && ['i', 'j', 'c'].includes(key))
+                ) {
+                    event.preventDefault();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
